@@ -225,9 +225,10 @@ class MarkdownDocumentation extends BaseDocumentation
             }
         }
 
-        if (false && ($this->is_translate && !in_array($path, $this->ignoreTranslates))|| ($filename == $path) || (in_array($path, $this->forceTranslates))) {
+        if (true && ($this->is_translate && !in_array($path, $this->ignoreTranslates))|| ($filename == $path) || (in_array($path, $this->forceTranslates))) {
             $matching = (new Query)
             ->where(Query::type(Text::class))
+
             ->findAll($markdownAst);
             $split = "\n\n";
             $tr = $this->tr;
@@ -244,7 +245,7 @@ class MarkdownDocumentation extends BaseDocumentation
                    
                     $nodes[] = $node;
                     $texts[] = $text;
-                    if (mb_strlen(implode($split, $texts))>=4000) {
+                    if (mb_strlen(implode($split, $texts))>=100) {
                         $trTexts = explode($split, $tr->translate(implode($split, $texts)));
                         foreach ($nodes as $n=>$node) {
                             if (!isset($trTexts[$n])) {
@@ -390,7 +391,7 @@ class MarkdownDocumentation extends BaseDocumentation
             ],
             'slug_normalizer' => [
                 // ... other options here ...
-                'instance' => new HashSlug(),
+                // 'instance' => new HashSlug(),
             ],
         ];
 
